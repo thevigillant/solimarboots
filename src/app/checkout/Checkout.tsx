@@ -26,6 +26,8 @@ export default function Checkout() {
   /** A chave só muda quando o conteúdo muda: reenviar após uma falha não duplica o pedido. */
   const tentativa = useRef({ conteudo: "", chave: "" });
   const cepBuscado = useRef("");
+  /** O que o CEP preencheu por último, para não apagar o que a pessoa digitou. */
+  const peloCep = useRef({ rua: "", bairro: "", cidade: "", uf: "" });
 
   /** Leva o foco ao primeiro erro só depois de enviar, não enquanto a pessoa corrige. */
   const focarErro = useRef(false);
@@ -47,12 +49,9 @@ export default function Checkout() {
     focarErro.current = true;
     setErros(novos);
   };
-  const preencher = (novos: Partial<Campos>) => {
-    setCampos((c) => ({ ...c, ...novos }));
-    setErros((e) => Object.fromEntries(Object.entries(e).filter(([nome]) => !(nome in novos))));
-  };
   const mudar = (nome: keyof Campos, valor: string) => {
-    preencher({ [nome]: valor });
+    setCampos((c) => ({ ...c, [nome]: valor }));
+    setErros((e) => Object.fromEntries(Object.entries(e).filter(([chave]) => chave !== nome)));
     if (nome === "cep") buscarCep(valor.replace(/\D/g, ""));
   };
 
@@ -65,8 +64,19 @@ export default function Checkout() {
       const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`, { signal: AbortSignal.timeout(6000) });
       const d = await r.json();
       if (d.erro || cepBuscado.current !== cep) return;
-      const achados = { rua: d.logradouro, bairro: d.bairro, cidade: d.localidade, uf: d.uf };
-      preencher(Object.fromEntries(Object.entries(achados).filter(([, valor]) => valor)));
+      const anterior = peloCep.current;
+      const novo = { rua: d.logradouro ?? "", bairro: d.bairro ?? "", cidade: d.localidade ?? "", uf: d.uf ?? "" };
+      peloCep.current = novo;
+      const escolher = (c: Campos, nome: keyof typeof novo) =>
+        c[nome] === "" || c[nome] === anterior[nome] ? novo[nome] : c[nome];
+      setCampos((c) => ({
+        ...c,
+        rua: escolher(c, "rua"),
+        bairro: escolher(c, "bairro"),
+        cidade: escolher(c, "cidade"),
+        uf: escolher(c, "uf"),
+      }));
+      setErros((e) => Object.fromEntries(Object.entries(e).filter(([nome]) => !novo[nome as keyof typeof novo])));
     } catch {}
   }
 

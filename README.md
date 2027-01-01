@@ -29,5 +29,6 @@ Um número sem disponibilidade vai em `esgotados`. As botinas usam um desenho at
 - [ ] Trocar a bota da página inicial (`destaque-recorte.png`).
 - [ ] Conferir WhatsApp e e-mail em `src/config/loja.ts`.
 - [ ] Revisar os textos de trocas e privacidade e incluir CNPJ e endereço no rodapé.
+- [ ] Definir por quantos meses os pedidos ficam guardados, pôr o prazo na página de privacidade e apagar os antigos.
 - [ ] Configurar `DATABASE_URL`.
 - [ ] Mudar `demonstracao` para `false` em `src/config/loja.ts`. Isso tira o aviso do topo, libera o Google e para de marcar pedidos como teste.
