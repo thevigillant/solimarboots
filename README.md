@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solimar Boots
 
-## Getting Started
+Loja online da Solimar Boots, feita em Next.js. O cliente escolhe o modelo e o número, preenche a entrega e envia o pedido pronto pelo WhatsApp. O site não cobra nada.
 
-First, run the development server:
+## Rodar no computador
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm test        # regras de pedido, preço e numeração
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Trocar um modelo de exemplo por um real
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Coloque a foto em `public/assets/images` (quadrada, com pelo menos 1200 px).
+2. Edite o item em `src/lib/catalogo.ts`: nome, descrição, preço em centavos (`59990` é R$ 599,90), números e foto.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Um número sem disponibilidade vai em `esgotados`. As botinas usam um desenho até terem foto: troque `{ tipo: "desenho", ... }` por `foto("arquivo.jpg")`.
 
-## Learn More
+## Onde ficam os pedidos
 
-To learn more about Next.js, take a look at the following resources:
+- **No computador:** em `.data/pedidos.jsonl`.
+- **No site publicado:** em um banco Postgres, se a variável `DATABASE_URL` existir. A tabela `pedidos` é criada sozinha.
+- **No site publicado sem `DATABASE_URL`:** o pedido não é guardado e chega só pelo WhatsApp.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Antes de abrir a loja
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Trocar modelos, fotos, preços e descrições de exemplo. As fotos da Texana Especial e do Coturno Black parecem ser de outros fabricantes.
+- [ ] Trocar a bota da página inicial (`destaque-recorte.png`).
+- [ ] Conferir WhatsApp e e-mail em `src/config/loja.ts`.
+- [ ] Revisar os textos de trocas e privacidade e incluir CNPJ e endereço no rodapé.
+- [ ] Configurar `DATABASE_URL`.
+- [ ] Mudar `demonstracao` para `false` em `src/config/loja.ts`. Isso tira o aviso do topo, libera o Google e para de marcar pedidos como teste.

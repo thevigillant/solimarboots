@@ -44,3 +44,6 @@ next-env.d.ts
 _old_site/
 move_files.js
 temp_app/
+
+# pedidos gravados localmente
+.data/

@@ -1,42 +1,101 @@
 @import "tailwindcss";
 
+/* Cores tiradas do logo SB: ouro e café. */
 @theme {
-  --color-primary: #dfab00;
-  --color-primary-dark: #c09400;
-  --color-secondary: #fef3c7;
-  
-  --font-sans: "Quicksand", sans-serif;
-  --font-heading: "Special Gothic Expanded One", sans-serif;
+  --color-ouro: #f2ab00;
+  --color-ouro-claro: #ffc83d;
+  --color-cafe: #3a2700;
+  --color-cafe-medio: #6b5530;
+  --color-nuvem: #eeecea;
+  --color-linha: #d6d1ca;
+  --color-barro: #a3341a;
 }
 
-:root {
-  --background: #fcfcfc;
-  --foreground: #171717;
+@theme inline {
+  --font-sans: var(--font-texto), sans-serif;
+  --font-display: var(--font-titulo), sans-serif;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  background: #fff;
+  color: var(--color-cafe);
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cafe);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+@layer components {
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.375rem;
+    background: var(--color-cafe);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    transition: background-color 0.15s;
+  }
+  .botao:hover:not(:disabled) {
+    background: #5a3d00;
+  }
+  .botao:disabled {
+    opacity: 0.6;
+  }
+  .ligacao {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-ouro);
+    text-underline-offset: 5px;
+  }
+  .ligacao:hover {
+    text-decoration-color: currentColor;
+  }
+  .campo {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1.5px solid #948874;
+    border-radius: 0.375rem;
+    background: #fff;
+  }
+  .campo[aria-invalid="true"] {
+    border-color: var(--color-barro);
+  }
 }
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
+
+@media (prefers-reduced-motion: no-preference) {
+  .costurar {
+    animation: costurar 1.4s ease-out both;
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: #dfab00;
-  border-radius: 5px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #c09400;
+
+@keyframes costurar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
